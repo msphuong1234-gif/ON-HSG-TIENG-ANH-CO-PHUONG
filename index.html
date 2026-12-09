@@ -23,6 +23,10 @@ body{margin:0; font-family:'Quicksand','Nunito',system-ui,-apple-system,'Segoe U
 .apptitle{font-size:15px; font-weight:800; color:var(--pink-dark); letter-spacing:.3px;}
 h1{font-size:26px; margin:6px 0 4px; color:var(--ink);}
 h1 .accent{color:var(--pink);}
+.secttl{font-size:22px; margin:26px 0 4px; color:var(--ink);}
+.secttl .accent{color:var(--pink);}
+a.unitcard{text-decoration:none; color:inherit;}
+.unitnum.green{background:linear-gradient(135deg,#5cb87f,#2fa36b); color:#fff;}
 .sub{color:var(--muted); font-size:14px; margin:0 0 16px;}
 .card{background:var(--card); border:1.5px solid #d3ebdd; border-radius:var(--radius);
   padding:16px; margin-bottom:14px; box-shadow:0 3px 12px rgba(47,163,107,.07);}
@@ -155,6 +159,9 @@ input.answer:focus{border-color:var(--pink);}
   <h1>Bảng dịch nghĩa<br><span class="accent">Destination B2</span></h1>
   <p class="sub">Chọn Unit để xem bảng từ vựng theo nhóm, kèm nghĩa Anh – Việt, synonym sát nghĩa và ví dụ sử dụng trong câu.</p>
   <div id="unitlist"></div>
+  <h2 class="secttl">Practice Tests<br><span class="accent">Luyện đề HSG theo Unit</span></h2>
+  <p class="sub">Làm trực tiếp trên web, chấm điểm tự động (84 câu + 1 bài luận). Bấm vào Unit để mở bài test. Key chỉ mở bằng mật khẩu cô cung cấp sau khi dạy xong bài đó.</p>
+  <div id="testlist"></div>
 </section>
 
 <!-- UNIT HOME -->
@@ -243,7 +250,7 @@ function go(name){
 /* ---------- GATE ---------- */
 function gate(){
   const v = $('gatecode').value.trim();
-  if(v===CODE){ sessionStorage.setItem('d2b_ok','1'); renderHome(); go('home'); }
+  if(v===CODE){ $('gateerr').textContent=''; sessionStorage.setItem('d2b_ok','1'); renderHome(); go('home'); }
   else $('gateerr').textContent = 'Mã chưa đúng, thử lại nhé.';
 }
 
@@ -256,6 +263,17 @@ function renderHome(){
     d.innerHTML=`<div class="unitnum">U${u.unit}</div><div class="unitinfo"><b>Unit ${u.unit} • ${esc(u.topic)}</b><span>${u.count} mục từ vựng</span></div><div class="unitgo">›</div>`;
     box.appendChild(d);
   });
+  const tbox = $('testlist');
+  if(tbox){
+    tbox.innerHTML='';
+    APP_DATA.units.forEach(u=>{
+      const n = String(u.unit).padStart(2,'0');
+      const a=document.createElement('a'); a.className='unitcard';
+      a.href='practice-tests/U'+n+'.html';
+      a.innerHTML=`<div class="unitnum green">U${u.unit}</div><div class="unitinfo"><b>Unit ${u.unit} • ${esc(u.topic)}</b><span>Practice test \u2022 84 c\u00e2u + b\u00e0i lu\u1eadn \u2022 ch\u1ea5m t\u1ef1 \u0111\u1ed9ng</span></div><div class="unitgo">\u203a</div>`;
+      tbox.appendChild(a);
+    });
+  }
 }
 function renderUnitHead(){
   const u = APP_DATA.units.find(x=>x.unit===cur.unit);
