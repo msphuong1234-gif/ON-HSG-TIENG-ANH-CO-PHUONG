@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-<title>Destination B2 • Vocabulary</title>
+<title>ÔN HSG TIẾNG ANH - CÔ PHƯỢNG</title>
 <style>
 :root{
   --pink:#2fa36b; --pink-dark:#1e7d4f; --pink-light:#e2f4e9; --pink-bg:#f2faf5;
@@ -137,6 +137,16 @@ input.answer:focus{border-color:var(--pink);}
   #unitlist{grid-template-columns:repeat(3,1fr);}
   #wordcards{grid-template-columns:repeat(3,1fr);}
 }
+/* ---------- Menu 4 mục ---------- */
+@media (min-width:768px){
+  .menugrid{display:grid; grid-template-columns:1fr 1fr; gap:12px;}
+  .menugrid .menubtn{margin-bottom:0;}
+  #testlist{display:grid; grid-template-columns:repeat(2,1fr); gap:12px;}
+  #testlist .unitcard{margin-bottom:0;}
+}
+@media (min-width:1120px){
+  #testlist{grid-template-columns:repeat(3,1fr);}
+}
 </style>
 </head>
 <body>
@@ -146,7 +156,7 @@ input.answer:focus{border-color:var(--pink);}
 <section id="scr-gate" class="screen">
   <div class="gatebox">
     <div class="gatelogo">🌿</div>
-    <h1>Destination B2<br><span class="accent">Vocabulary</span></h1>
+    <h1>ÔN HSG TIẾNG ANH - <span class="accent">CÔ PHƯỢNG</span></h1>
     <p class="sub">Nhập mã lớp để vào học</p>
     <input id="gatecode" class="answer" type="text" placeholder="Nhập mã..." autocomplete="off">
     <button class="btn" onclick="App.gate()">Vào học</button>
@@ -154,19 +164,66 @@ input.answer:focus{border-color:var(--pink);}
   </div>
 </section>
 
-<!-- HOME -->
+<!-- HOME: MENU 4 MỤC -->
 <section id="scr-home" class="screen">
+  <h1>ÔN HSG TIẾNG ANH - <span class="accent">CÔ PHƯỢNG</span></h1>
+  <p class="sub">Chọn mục để bắt đầu học.</p>
+  <div class="menugrid">
+    <button class="menubtn" onclick="App.go('destb2')"><span class="ico">📘</span><span><b>DESTINATION B2</b><span>Bảng dịch nghĩa từ vựng + Practice Tests theo Unit</span></span></button>
+    <button class="menubtn" onclick="App.go('listening')"><span class="ico">🎧</span><span><b>LISTENING</b><span>Luyện nghe Part 1–4 và Full Listening Test</span></span></button>
+    <button class="menubtn" onclick="App.go('dangbai')"><span class="ico">📝</span><span><b>LUYỆN TẬP THEO DẠNG BÀI</b><span>Luyện từng dạng bài thi HSG</span></span></button>
+    <button class="menubtn" onclick="App.go('mocktest')"><span class="ico">🏆</span><span><b>LUYỆN ĐỀ THI HSG</b><span>Mock Test — làm đề thi thử HSG</span></span></button>
+  </div>
+</section>
+
+<!-- DESTINATION B2 -->
+<section id="scr-destb2" class="screen">
+  <div class="topbar"><button class="backbtn" onclick="App.go('home')">←</button><div class="apptitle">DESTINATION B2</div></div>
+  <button class="menubtn" onclick="App.go('vocab')"><span class="ico">📚</span><span><b>VOCABULARY</b><span>Bảng dịch nghĩa theo Unit — học từ, flashcard, bài tập</span></span></button>
+  <button class="menubtn" onclick="App.go('tests')"><span class="ico">✏️</span><span><b>PRACTICE TESTS</b><span>Luyện đề HSG theo Unit, chấm điểm tự động</span></span></button>
+</section>
+
+<!-- VOCABULARY: DANH SÁCH UNIT -->
+<section id="scr-vocab" class="screen">
+  <div class="topbar"><button class="backbtn" onclick="App.go('destb2')">←</button><div class="apptitle">DESTINATION B2 • VOCABULARY</div></div>
   <h1>Bảng dịch nghĩa<br><span class="accent">Destination B2</span></h1>
   <p class="sub">Chọn Unit để xem bảng từ vựng theo nhóm, kèm nghĩa Anh – Việt, synonym sát nghĩa và ví dụ sử dụng trong câu.</p>
   <div id="unitlist"></div>
+</section>
+
+<!-- PRACTICE TESTS: DANH SÁCH TEST -->
+<section id="scr-tests" class="screen">
+  <div class="topbar"><button class="backbtn" onclick="App.go('destb2')">←</button><div class="apptitle">DESTINATION B2 • PRACTICE TESTS</div></div>
   <h2 class="secttl">Practice Tests<br><span class="accent">Luyện đề HSG theo Unit</span></h2>
   <p class="sub">Làm trực tiếp trên web, chấm điểm tự động (84 câu + 1 bài luận). Bấm vào Unit để mở bài test. Key chỉ mở bằng mật khẩu cô cung cấp sau khi dạy xong bài đó.</p>
   <div id="testlist"></div>
 </section>
 
+<!-- LISTENING -->
+<section id="scr-listening" class="screen">
+  <div class="topbar"><button class="backbtn" onclick="App.go('home')">←</button><div class="apptitle">LISTENING</div></div>
+  <a class="unitcard" href="listening/part-1/"><div class="unitnum">P1</div><div class="unitinfo"><b>LISTENING PART 1</b><span>Hội thoại đời sống — điền thông tin</span></div><div class="unitgo">›</div></a>
+  <a class="unitcard" href="listening/part-2/"><div class="unitnum">P2</div><div class="unitinfo"><b>LISTENING PART 2</b><span>Độc thoại — chủ đề xã hội, đời sống</span></div><div class="unitgo">›</div></a>
+  <a class="unitcard" href="listening/part-3/"><div class="unitnum">P3</div><div class="unitinfo"><b>LISTENING PART 3</b><span>Thảo luận học thuật</span></div><div class="unitgo">›</div></a>
+  <a class="unitcard" href="listening/part-4/"><div class="unitnum">P4</div><div class="unitinfo"><b>LISTENING PART 4</b><span>Bài giảng học thuật</span></div><div class="unitgo">›</div></a>
+  <a class="unitcard" href="https://msphuong1234-gif.github.io/IELTS-LISTENING-FULL-TESTS/"><div class="unitnum green">FULL</div><div class="unitinfo"><b>FULL LISTENING TEST</b><span>Đề nghe đầy đủ 4 phần</span></div><div class="unitgo">›</div></a>
+</section>
+
+<!-- LUYỆN TẬP THEO DẠNG BÀI -->
+<section id="scr-dangbai" class="screen">
+  <div class="topbar"><button class="backbtn" onclick="App.go('home')">←</button><div class="apptitle">LUYỆN TẬP THEO DẠNG BÀI</div></div>
+  <div class="card"><p class="sub" style="margin:0">Đang cập nhật — cô sẽ bổ sung các dạng bài luyện tập tại đây.</p></div>
+</section>
+
+<!-- LUYỆN ĐỀ THI HSG -->
+<section id="scr-mocktest" class="screen">
+  <div class="topbar"><button class="backbtn" onclick="App.go('home')">←</button><div class="apptitle">LUYỆN ĐỀ THI HSG</div></div>
+  <div class="card"><p class="sub" style="margin:0">Đang cập nhật — các đề Mock Test sẽ được đăng tại đây.</p></div>
+</section>
+
 <!-- UNIT HOME -->
 <section id="scr-unit" class="screen">
-  <div class="topbar"><button class="backbtn" onclick="App.go('home')">←</button><div class="apptitle">DESTINATION B2 • VOCABULARY</div></div>
+  <div class="topbar"><button class="backbtn" onclick="App.go('vocab')">←</button><div class="apptitle">DESTINATION B2 • VOCABULARY</div></div>
   <div id="unithead"></div>
   <button class="menubtn" onclick="App.openList()"><span class="ico">📚</span><span><b>Danh sách từ</b><span>Từ vựng + nghĩa + synonym + ví dụ, bấm 🔊 để nghe</span></span></button>
   <button class="menubtn" onclick="App.openStudy()"><span class="ico">🎯</span><span><b>Học từ vựng</b><span>Chọn từ muốn học rồi luyện: flashcard, trắc nghiệm, viết, nghe</span></span></button>
